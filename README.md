@@ -18,6 +18,18 @@ flowchart TD
 - The firmware uses MPU6050 motion data in an experimental alert state machine.
 - An attached GSM module is intended to send SMS when the alert state is reached.
 
+## Components
+
+| Component | Use | Verified model or detail |
+| --- | --- | --- |
+| ESP32 DevKit | Acquisition and display controller | PlatformIO esp32dev |
+| Analog pulse sensor | Pulse input | Module model not specified |
+| MPU6050 | Motion sensing | I2C address 0x68 |
+| DHT11 | Ambient sensing | Named in firmware |
+| SH1106G OLED | Local readout | 128 × 64, I2C address 0x3C |
+| Serial GPS receiver | Original position input | UART2, module model not specified |
+| Serial GSM modem | Original SMS transport | UART1, module model not specified |
+
 ## Pin assignments
 
 | Board | Signal | Pin | Notes |
@@ -41,3 +53,12 @@ flowchart TD
 
 - The firmware specifies OLED 0x3C and MPU6050 0x68 on I2C.
 - Signal readings and alert logic are experimental and have no documented clinical or emergency-use validation.
+
+## Release notes
+
+- The public bench copy keeps the display and sensing logic. It removes the original Firestore integration and defaults to no SMS transmission. The device is a sensor experiment.
+
+## Source files
+
+- [source/platformio.ini](source/platformio.ini)
+- [source/src/main.cpp](source/src/main.cpp)
