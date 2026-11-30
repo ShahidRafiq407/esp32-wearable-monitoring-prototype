@@ -17,3 +17,27 @@ flowchart TD
 
 - The firmware uses MPU6050 motion data in an experimental alert state machine.
 - An attached GSM module is intended to send SMS when the alert state is reached.
+
+## Pin assignments
+
+| Board | Signal | Pin | Notes |
+| --- | --- | --- | --- |
+| ESP32 DevKit (esp32dev) | Pulse sensor signal | GPIO34 | ADC input |
+| ESP32 DevKit (esp32dev) | DHT11 data | GPIO15 | Temperature input |
+| ESP32 DevKit (esp32dev) | OLED and MPU6050 SDA | GPIO21 | I2C data |
+| ESP32 DevKit (esp32dev) | OLED and MPU6050 SCL | GPIO22 | I2C clock |
+| ESP32 DevKit (esp32dev) | GSM RX | GPIO27 | ESP32 UART1 receive |
+| ESP32 DevKit (esp32dev) | GSM TX | GPIO26 | ESP32 UART1 transmit |
+| ESP32 DevKit (esp32dev) | GPS RX | GPIO16 | ESP32 UART2 receive |
+| ESP32 DevKit (esp32dev) | GPS TX | GPIO17 | ESP32 UART2 transmit |
+
+## Setup and verification
+
+1. Use synthetic or bench inputs to check that the OLED displays each channel independently.
+2. Simulate an alert state and verify the local state transitions with notification delivery disabled.
+3. For dashboard integration, use a sandbox project and dummy values without identity or location data.
+
+## Configuration notes
+
+- The firmware specifies OLED 0x3C and MPU6050 0x68 on I2C.
+- Signal readings and alert logic are experimental and have no documented clinical or emergency-use validation.
