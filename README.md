@@ -2,7 +2,7 @@
 
 An ESP32 wearable experiment that brings pulse sensing, motion, GPS, and ambient temperature into an OLED display and a Cloud Firestore dashboard feed.
 
-**Full build guide:** wiring, parts list, firmware notes and bench photos are in the [complete ESP32 Wearable Monitoring Prototype guide on SMB Robotics](https://smbrobotic.com/robotics-build-guides/esp32-wearable-monitoring-prototype/).
+**Full build guide:** wiring, parts list, firmware notes and bench photos are in the [complete ESP32 Wearable Monitoring Prototype guide on SMB Robotics](https://smbrobotic.com/robotics-build-guides/esp32-health-smartwatch/).
 
 **Stage** · Firmware prototype
 
